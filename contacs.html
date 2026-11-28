@@ -63,6 +63,73 @@
     .authors { grid-template-columns: 1fr; }
     .site-title { font-size: 16px; }
   }
+
+  /* Общие стили шапки и бокового меню из index.html */
+  /* ШАПКА */
+  header { position: fixed; top: 0; left: 0; right: 0; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: rgba(247,245,240,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; }
+  .burger { width: 42px; height: 42px; border: none; background: transparent; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border-radius: 6px; transition: background 0.25s var(--ease); }
+  .burger:hover { background: rgba(0,0,0,0.05); }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--text); transition: transform 0.35s var(--ease), opacity 0.25s var(--ease); }
+  .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.active span:nth-child(2) { opacity: 0; }
+  .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .site-title { font-size: 22px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; user-select: none; color: var(--text); text-decoration: none; transition: color 0.25s var(--ease); white-space: nowrap; }
+  .site-title:hover { color: var(--accent); }
+  .search-btn { width: 42px; height: 42px; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 6px; transition: background 0.25s var(--ease), transform 0.25s var(--ease); }
+  .search-btn:hover { background: rgba(0,0,0,0.05); transform: scale(1.06); }
+  .search-btn svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+  /* ШТОРКА */
+  .drawer { position: fixed; top: 0; left: 0; width: 320px; max-width: 88vw; height: 100%; background: #fff; box-shadow: var(--shadow); transform: translateX(-100%); transition: transform 0.4s var(--ease); z-index: 200; display: flex; flex-direction: column; padding: 90px 0 24px 0; }
+  .drawer.open { transform: translateX(0); }
+  .drawer nav { flex: 1; overflow-y: auto; padding-bottom: 12px; }
+  .class-block { position: relative; }
+  .class-btn { width: 100%; display: block; padding: 18px 32px; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 18px; color: var(--text); text-align: left; position: relative; border-bottom: 1px solid var(--border); transition: color 0.3s var(--ease), padding-left 0.35s var(--ease), background 0.3s var(--ease); }
+  .class-btn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transform-origin: center; transition: transform 0.35s var(--ease); }
+  .class-btn:hover, .class-block.open > .class-btn { color: var(--accent); padding-left: 42px; background: var(--bg); }
+  .class-btn:hover::before, .class-block.open > .class-btn::before { transform: scaleY(1); }
+  .class-body { max-height: 0; overflow: hidden; background: #fbfaf7; transition: max-height 0.45s var(--ease); }
+  .class-block.open > .class-body { max-height: 5000px; }
+  .author-block { position: relative; }
+  .author-btn { width: 100%; display: block; padding: 13px 24px 13px 46px; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 16px; color: var(--muted); text-align: left; border-bottom: 1px solid rgba(0,0,0,0.04); transition: color 0.3s var(--ease), padding-left 0.35s var(--ease), background 0.3s var(--ease); }
+  .author-btn::before { content: ""; position: absolute; left: 32px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); transform: translateY(-50%) scale(0.7); transition: background 0.3s var(--ease), transform 0.3s var(--ease); }
+  .author-btn:hover, .author-block.open > .author-btn { color: var(--accent); padding-left: 54px; background: rgba(0,0,0,0.02); }
+  .author-btn:hover::before, .author-block.open > .author-btn::before { background: var(--accent); transform: translateY(-50%) scale(1); }
+  .author-body { max-height: 0; overflow: hidden; background: #fff; transition: max-height 0.4s var(--ease); }
+  .author-block.open > .author-body { max-height: 2000px; }
+  .work-link { display: block; padding: 10px 24px 10px 66px; font-size: 15px; color: var(--text); text-decoration: none; position: relative; transition: color 0.25s var(--ease), background 0.25s var(--ease), padding-left 0.3s var(--ease); }
+  .work-link::before { content: ""; position: absolute; left: 50px; top: 50%; width: 6px; height: 1px; background: var(--muted); transition: width 0.3s var(--ease), background 0.3s var(--ease); }
+  .work-link:hover { color: var(--accent); background: rgba(138,109,59,0.06); padding-left: 72px; }
+  .work-link:hover::before { width: 12px; background: var(--accent); }
+  .all-program { display: block; margin: 14px 24px 18px 32px; padding: 13px 16px; background: var(--text); color: #fff; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; text-align: center; text-decoration: none; border-radius: 6px; transition: background 0.3s var(--ease); }
+  .all-program:hover { background: var(--accent); }
+  .drawer .contacts { padding: 16px 24px 0 24px; border-top: 1px solid var(--border); }
+  .drawer .contacts a { display: block; text-align: center; padding: 14px; background: transparent; color: var(--text); text-decoration: none; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); border-radius: 6px; transition: 0.3s; }
+  .drawer .contacts a:hover { background: var(--bg); color: var(--accent); border-color: var(--accent); }
+  .drawer .contacts a + a { margin-top: 8px; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden; transition: 0.35s; z-index: 150; backdrop-filter: blur(2px); }
+  .overlay.show { opacity: 1; visibility: visible; }
+
+  /* ПОИСК */
+
+  /* Стили поиска из index.html */
+  .search-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: flex-start; justify-content: center; padding-top: 100px; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 300; }
+  .search-modal.show { opacity: 1; visibility: visible; }
+  .search-panel { width: 90%; max-width: 620px; display: flex; flex-direction: column; }
+  .search-box { background: #fff; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); transform: translateY(-20px); transition: 0.35s; }
+  .search-modal.show .search-box { transform: translateY(0); }
+  .search-box svg { width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .search-box input { flex: 1; border: none; outline: none; font-size: 18px; font-family: inherit; background: transparent; }
+  .search-results { background: #fff; border-radius: 0 0 10px 10px; margin-top: -6px; max-height: 0; overflow: hidden; transition: 0.4s; box-shadow: var(--shadow); }
+  .search-results.show { max-height: 400px; overflow-y: auto; }
+  .search-result { display: block; padding: 12px 22px; text-decoration: none; color: var(--text); border-top: 1px solid var(--border); transition: 0.2s; }
+  .search-result:hover { background: var(--bg); padding-left: 28px; }
+  .search-result .path { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+  .search-result .name { font-size: 16px; }
+  .search-result mark { background: #f3e6c8; color: var(--accent); font-weight: 600; padding: 0 2px; border-radius: 3px; }
+
+  /* ГЛАВНАЯ */
+
 </style>
 </head>
 <body>
@@ -70,12 +137,15 @@
   <header>
     <button class="burger" id="burger"><span></span><span></span><span></span></button>
     <a href="index.html" class="site-title">ЧТИВО</a>
-    <a href="index.html" class="home-btn"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+    <button class="search-btn" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
   </header>
 
   <aside class="drawer" id="drawer">
     <nav id="menuNav"></nav>
-    <div class="contacts"><a href="contacs.html">Контакты</a></div>
+    <div class="contacts">
+      <a href="contacs.html">Контакты</a>
+      <a href="reviews.html">Отзывы</a>
+    </div>
   </aside>
   <div class="overlay" id="overlay"></div>
 
@@ -89,19 +159,29 @@
         <div class="author-photo"><img src="https://sun9-51.vkuserphoto.ru/s/v1/ig2/OfvdcmdDjv5jDMFxU8wsprLmOIptNttmMGHydAxT3CQ9u4srvou9XZo2daaiWoZ7LQ_muHgdNzD23svbVknRW-ZD.jpg?quality=95&as=32x74,48x111,72x167,108x250,160x371,240x557,360x835,480x1113,540x1252,552x1280&from=bu&u=Qdv9-oTrae0ocxfkrnYt8sjfyKuVdxB6uZJScbJ2BmI&cs=552x0" alt="Оля"></div>
         <h2 class="author-name">Егорушкина Оля</h2>
         <p class="author-role">Автор проекта</p>
+        <div class="author-contacts">
+          <a href="tel:+79990985897"><span class="contact-label">Телефон:</span> +79990985897</a>
+          <a href="mailto:egorushkina.os@gmail.com"><span class="contact-label">Почта:</span> egorushkina.os@gmail.com</a>
+        </div>
       </article>
       <article class="author-card">
         <div class="author-photo"><img src="https://sun9-53.vkuserphoto.ru/s/v1/ig2/U_pczDQYMcBzEjkPZXl4G-8SVrr1oMyITG8scJFNgciG50hg8oOenPR-00VNuWd4K7JdvQXVMT54P6ljRuhkl2Z9.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280&from=bu&cs=960x0" alt="Сергей"></div>
         <h2 class="author-name">Федоров Сергей</h2>
         <p class="author-role">Автор проекта</p>
+        <div class="author-contacts">
+          <a href="tel:+79115102747"><span class="contact-label">Телефон:</span> +79115102747</a>
+          <a href="mailto:wertyt2332@gmail.com"><span class="contact-label">Почта:</span> wertyt2332@gmail.com</a>
+        </div>
       </article>
     </section>
 
     <section class="about-section">
       <div class="about-block">
         <h3>О проекте</h3>
-        <p><strong>Актуальность:</strong> Современное образование переживает этап цифровой трансформации...</p>
-        <p><strong>Проблема:</strong> Отсутствие специализированного, эргономичного веб-ресурса, который бы сочетал в себе полноту охвата литературного материала и максимально простой интерфейс.</p>
+        <p>«Чтиво» — это образовательный проект, созданный для помощи школьникам 5–9 классов в изучении литературы.</p>
+        <p>На сайте собраны произведения школьной программы, краткие содержания, характеристики героев, литературные разборы и тесты для проверки знаний.</p>
+        <p>Наша цель — сделать изучение литературы более удобным, интересным и доступным, объединив необходимые учебные материалы в одном месте.</p>
+        <p>«Чтиво» — читай, изучай, проверяй свои знания!</p>
       </div>
     </section>
   </main>
